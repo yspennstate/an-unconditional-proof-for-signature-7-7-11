@@ -1,0 +1,816 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\providecommand{\cref}[1]{Lemma~\ref{#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{An unconditional proof for signature $(7,7,11)$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that $x^7+y^7=z^{11}$ has no primitive solution in nonzero
+integers. On two genus-five Jacobians we divide a divisor class locally
+$10n-1$ times by an isogeny of degree $11$, where $n$ is
+the depth of a local parameter. The resulting nontrivial unramified
+class is incompatible with global division because the class number
+of $\mathbb Q(\zeta_{77})$ is prime to $11$. This removes the generalized
+Riemann hypothesis from the result of Dahmen and Siksek for this signature.
+For every integer $n\ge2$, Billerey, Chen, Dieulefait and Freitas
+exclude nontrivial primitive solutions of $x^7+y^7=z^n$ with $xy$ odd
+or $7\mid z$.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 11D41, 11G30, 11G10, 11R18.
+
+\noindent\textit{Keywords.} generalized Fermat equation, isogeny descent, cyclotomic fields, Jacobians.
+
+\section{Introduction}
+We consider the generalized Fermat equation
+\begin{equation}\label{eq:main}
+                       x^7+y^7=z^{11}.
+\end{equation}
+An integer solution is primitive if $\gcd(x,y,z)=1$ and nontrivial if
+$xyz\ne0$.
+
+Dahmen and Siksek \cite[Theorem~3]{DS} excluded nontrivial primitive
+solutions of \eqref{eq:main} under the generalized Riemann hypothesis
+for Dedekind zeta functions. Their rank bounds use conditional class
+and unit group computations in degree $33$ \cite[\S\S5.1, 5.3]{DS}.
+We retain their unconditional modular reduction
+\cite[Proposition~4.1]{DS} and replace the rank calculations by
+isogeny descent on two Jacobians.
+We divide a point on a Jacobian repeatedly by an isogeny
+of degree $11$. At a precisely chosen depth the local preimage has a
+nontrivial unramified Kummer class. We show that every division up to
+that depth would have to be global, which rules out the class.
+
+\begin{theorem}\label{thm:main}
+Equation \eqref{eq:main} has no nontrivial primitive integer solution.
+\end{theorem}
+
+Billerey, Chen, Dieulefait and Freitas
+\cite[Theorem~1.4(1)]{BCDF24} prove that for every integer $n\ge2$
+the equation $x^7+y^7=z^n$ has no nontrivial primitive solution with
+$xy$ odd or $7\mid x+y$. Since $7\mid x+y$ if and only if $7\mid z$,
+their theorem leaves only the case $xy$ even and $7\nmid z$ for
+$n=11$. Under the Cartan case of Darmon's big image conjecture,
+they also exclude nontrivial primitive solutions of $x^7+y^7=z^p$
+for all sufficiently large primes $p$ (see \cite[\S11.2]{CK}).
+
+Zhou~\cite[Proposition~8.1(iii)]{Zh2} claims the exclusion of every
+signature $(d,d,p)$ with $d\in\{5,7\}$ and $p\ge5$ prime, using
+explicit log-volume estimates in inter-universal Teichm\"uller
+theory~\cite{Zh1,Zh2}. Mih\u{a}ilescu's unrefereed preprint
+\cite[Theorem~1]{M} also claims a result covering \eqref{eq:main}.
+Our proof is independent of both claims.
+
+Dahmen and Siksek~\cite[Theorems~1--3]{DS} settle $(5,5,7)$,
+$(5,5,19)$ and $(7,7,5)$ unconditionally and treat $(5,5,11)$
+and $(5,5,13)$ under GRH. Ratcliffe and Grechuk~\cite[Table~1]{RG}
+list $(7,7,5)$ separately. The author's papers~\cite{Sh11,Sh13}
+treat $(5,5,11)$ and $(5,5,13)$ unconditionally, using $2$-descent
+for $(5,5,11)$. Best, Dahmen and Freitas~\cite{BDF}
+treat $x^{13}+y^{13}=z^n$ for $n=5$ and, under GRH, for $n=7$.
+
+Freitas~\cite{Fr} develops the modular method for $x^r+y^r=Cz^p$.
+Billerey, Chen, Dieulefait and Freitas resolve $x^5+y^5=3z^n$
+\cite{BCDF19} and $x^7+y^7=3z^n$~\cite{BCDF24} for all $n\ge2$.
+For Darmon's program for signature $(r,r,p)$, see
+\cite{BCDF22,BCDF24} and the survey of Chen and Koutsianas~\cite{CK}.
+Azon~\cite{Az} treats examples of both $(r,r,p)$ and $(p,p,r)$.
+
+To explain the change in descent, write
+$\xi$ for a primitive seventh root of unity, $\theta=\xi+\xi^{-1}$
+and $K=\mathbb Q(\theta)$. For $7\nmid z$ and $7\mid z$ respectively,
+the two curves used in the last step of \cite[\S5.1]{DS} are
+\[
+\begin{array}{ll}
+ C_{11,3}: & Y^2=1+4(\theta+1)(\theta+2)X^{11},\\
+ D_{11,0}: & Y^2=196X^{11}-(2\theta+3)^2/7 .
+\end{array}
+\]
+For each right side $f$ the $2$-descent field is $K[X]/(f)$.
+Indeed $2$ is inert in $K$ and the eleventh powers of the roots
+have valuation $-2$ there, forcing relative degree $11$.
+The conditional $2$-Selmer dimensions of the two Jacobians over $K$
+are $1$ and $0$. In the first case Dahmen and Siksek apply Chabauty
+at $7$, and in the second they also determine the torsion.
+
+We use $C_{11,0}$ in place of $C_{11,3}$ and keep $D_{11,0}$.
+The two curves now have the same nonsquare constant term.
+This permits a common norm argument controlling the ambiguity of local
+division. We need only the $11$-part of the class group of
+$\mathbb Q(\zeta_{77})$ and obtain the obstruction directly at $11$,
+without determining either Mordell--Weil rank.
+
+\section{The two curves and the local parameters}
+
+Let $\zeta$ be a primitive eleventh root of unity, and in general
+write $\zeta_r$ for a primitive $r$th root of unity. Use the fields
+\[
+ M=\mathbb Q(\xi),\qquad F=K(\zeta),\qquad E=M(\zeta),
+ \qquad G=\operatorname{Gal}(E/M).
+\]
+Write $\tau$ for the involution over $F$. It inverts $\xi$ and fixes
+$\zeta$. We have
+\[
+ \theta^3+\theta^2-2\theta-1=0,\qquad
+ s=(2\theta+3)\sqrt{-7}/7,\qquad
+ B=s^2=\frac{\theta+2}{\theta-2}.
+\]
+Here $\sqrt{-7}\in M$ is the difference of the sums of $\xi^a$ over
+the nonzero squares and the nonsquares modulo $7$, and the formula
+for $B$ follows from the cubic relation.
+
+The order of $11$ modulo $7$ is three, so $11$ is inert in $K$ and
+the resulting prime splits in $M$. Both completions of $M$ above $11$
+are $K_{11}$, the unramified cubic extension of $\mathbb Q_{11}$.
+Choose the prime where $\sqrt{-7}\equiv2\bmod11$. The two completions
+of $E$ above $11$ are isomorphic to
+\[
+ W=K_{11}(\zeta),\qquad \pi=1-\zeta,\qquad k=\mathbb F_{11^3},
+\]
+where $\pi$ is a uniformizer and $k$ is the residue field.
+Indeed the extension of $K_{11}$ is totally ramified of degree ten
+by Eisenstein. The two primes are interchanged by $\tau$, and $G$
+acts at each as the full group over $K_{11}$. Multiplying the ten
+conjugates of $\pi$ gives $11$, whence
+\begin{equation}\label{eq:pi}
+              11/\pi^{10}\equiv \prod_{j=1}^{10}j\equiv-1\pmod\pi .
+\end{equation}
+Use $v_{11}(11)=1$ and write $\operatorname{Tr}$ for the trace from
+$k$ to $\mathbb F_{11}$.
+
+Suppose henceforth that $(x,y,z)$ is a nontrivial primitive solution
+of \eqref{eq:main}. Then $\gcd(x,y)=1$. Put $d=1$ if $7\nmid z$
+and $d=7$ otherwise. The case $d=7$, and the case $xy$ odd, are covered by
+\cite[Theorem~1.4(1)]{BCDF24}; the argument below treats both values of $d$
+in the same way. We have
+\begin{equation}\label{eq:reduction}
+ d(x+y)=z_1^{11},\qquad x+\xi y=\epsilon\beta^{11},
+ \qquad
+ \epsilon=\begin{cases}1&d=1,\\1-\xi&d=7,\end{cases}
+\end{equation}
+with $z_1\in\mathbb Z$ and $\beta\in\mathbb Z[\xi]$.
+In fact $7\mid x+y$ precisely when $7\mid z$. Substitution of $x=-y$
+in $(x^7+y^7)/(x+y)$ gives $7y^6$, so its only possible common
+prime with $x+y$ is $7$. When $7\mid x+y$ the binomial expansion
+about $x=-y$ gives valuation one for the quotient at $7$.
+This proves the first equality. The second is
+\cite[Proposition~4.1]{DS}, applicable since $11$ is prime below
+$100$ and distinct from $2,3,7$.
+
+\begin{lemma}\label{lem:filter}
+If $d=1$ then $121\mid xy$. If $d=7$ then $121\mid x+y$.
+\end{lemma}
+\begin{proof}
+At either prime of $M$ above $11$, $x+\xi y$ is a unit since the
+reduction of $\xi$ has degree three and $x,y$ are coprime.
+A unit in $\mathbb Z[\xi]/121$ raised to $1330$ is $1$ modulo $11$
+and raising it further to the eleventh power gives $1$ modulo $121$.
+By \eqref{eq:reduction}, for any representative $(u,v)$ of the
+projective pair $(x:y)$ modulo $121$ the element
+$((u+\xi v)/\epsilon)^{1330}$ must therefore be a scalar.
+
+Here are the full tests in the basis $1,\xi,\ldots,\xi^5$.
+Use $(u,v)=(i,1)$ for $0\le i<121$ and $(1,11i)$ for $0\le i<11$,
+covering the cases where $y$ is a unit or a nonunit. Reduce
+$(u+vT)^{1330}\epsilon(T)^{13300}$ modulo $121$ and
+$1+T+\cdots+T^6$, where $\epsilon(T)=1$ or $1-T$.
+Keeping the pairs with all five positive-degree coefficients zero gives
+\[
+\begin{array}{c|c}
+\epsilon & (u,v)\\ \hline
+1 &(0,1),(1,0)\\
+1-\xi &(120,1)
+\end{array}
+\]
+by repeated squaring. These checks and the other finite calculations
+below are implemented in \texttt{verify.py}.
+\end{proof}
+
+Taking norms from $M$ to $K$ gives
+$x^2+\theta xy+y^2=\mu\gamma^{11}$ with
+$\gamma=\beta\bar\beta$ and $\mu=\epsilon\bar\epsilon$.
+Using
+\[
+ (\theta-2)(x-y)^2=-4(x^2+\theta xy+y^2)+(\theta+2)(x+y)^2
+\]
+gives a point
+\begin{equation}\label{eq:point}
+ P=(X,Y)=\left(\frac{\gamma}{z_1^2},\frac{x-y}{x+y}\right)
+ \in C_A(K),\qquad C_A:\ Y^2=B+A X^{11},
+\end{equation}
+where $C_A$ denotes the smooth projective curve and
+\begin{equation}\label{eq:A}
+ A=\frac{4\mu d^2}{2-\theta}
+ =\begin{cases}4/(2-\theta)&d=1,\\196&d=7.\end{cases}
+\end{equation}
+In particular $Y$ is rational. Both curves have genus five, with
+a unique point $\infty$ at infinity.
+
+We describe $P$ in a family with parameter $Z$ centered at $P_0$,
+using \cref{lem:filter}.
+
+\smallskip
+\noindent\emph{Case $d=1$.}
+Here $A+B=1$ and $Y\equiv Y_0\bmod121$ for $Y_0=1$ or $-1$.
+As $A$ is a unit at $11$, we have $X^{11}\equiv1\bmod11$ and hence
+$X\equiv1\bmod11$. Also $X\ne1$, since $Y=\pm1$ forces $xy=0$.
+Set $P_0=(1,Y_0)$, $n=v_{11}(X-1)\ge1$ and use the family
+\begin{equation}\label{eq:first}
+ X(Z)=1+11^n Z,\qquad
+ Y(Z)=Y_0\sqrt{1+A(X(Z)^{11}-1)}.
+\end{equation}
+The square roots in \eqref{eq:first} and \eqref{eq:second} have constant term one.
+The parameter $Z_0=(X-1)/11^n$ gives $P$. The binomial theorem gives
+\[
+        (Y^2-1)/11^{n+1}\equiv A Z_0\pmod{11},
+\]
+so $A Z_0$ reduces to an element of $\mathbb F_{11}^{\times}$.
+
+\smallskip
+\noindent\emph{Case $d=7$.}
+Here $11\mid x+y$ and $11\nmid x-y$, so $v_{11}(Y)<0$.
+By \eqref{eq:point}, $v_{11}(X)=-2n$ and $v_{11}(Y)=-11n$ for
+an integer $n\ge1$. Set $P_0=\infty$ and use
+\begin{equation}\label{eq:second}
+ t=11^n Z,\qquad X(Z)=t^{-2},\qquad
+ Y(Z)=14t^{-11}\sqrt{1+B t^{22}/196}.
+\end{equation}
+Indeed the eleventh power of the residue of $11^{2n}X$ is the
+square of the residue of $11^{11n}Y/14$ in $\mathbb F_{11}^\times$.
+Thus the residue of $11^{2n}X$ is itself a square in
+$\mathbb F_{11}^{\times}$. Lift an inverse square root by Hensel's
+lemma and choose its sign to give $Y$. This gives the parameter
+$Z_0$ of $P$, with residue in $\mathbb F_{11}^{\times}$.
+
+\section{The cyclotomic class group}
+
+\begin{lemma}\label{lem:class}
+The class number of $E=\mathbb Q(\zeta_{77})$ is prime to $11$.
+\end{lemma}
+\begin{proof}
+Let $E^+$ be the maximal real subfield and $c$ complex conjugation.
+For a number field $L$ write $h(L)$, $\operatorname{Reg}(L)$ and
+$w(L)$ for its ordinary class number, regulator and number of roots
+of unity. The analytic class number formula at zero and the abelian
+factorization of the Dedekind zeta functions give
+\begin{equation}\label{eq:class}
+\begin{split}
+ \prod_{\chi\ {\rm odd}}
+ \left(-\frac{1}{2 f_\chi}\sum_{a=1}^{f_\chi} a\chi^*(a)\right)
+ &=2^{-30}\lim_{u\to0}\frac{\zeta_E(u)}{\zeta_{E^+}(u)}\\
+ &=2^{-30}\frac{h(E)\operatorname{Reg}(E)w(E^+)}
+                    {h(E^+)\operatorname{Reg}(E^+)w(E)} .
+\end{split}
+\end{equation}
+Indeed both fields have unit rank $29$. The quotient retains the
+thirty odd characters $\chi$ modulo $77$, with Dirichlet functions
+of their primitive characters $\chi^*$ of conductor $f_\chi$.
+We used $L(0,\chi^*)=-\sum_a a\chi^*(a)/f_\chi$ with the sum over
+one period from $1$ to $f_\chi$.
+Here $w(E)=154$, $w(E^+)=2$. For a unit $u$ of $E$, the unit
+$u/c(u)$ is a root of unity by Kronecker's theorem. Hence
+$u^2=u c(u)\cdot u/c(u)$ shows that the real units and roots of
+unity generate a subgroup of index a power of two. Since the
+logarithms of real units double on extension, the regulator ratio
+is a power of two.
+
+We give the arithmetic for the left side of \eqref{eq:class}.
+Let $S$ consist of the integers from $1$ through $38$ prime to $77$,
+and denote least nonnegative residues by $[\,\cdot\,]_d$. Put
+\[
+ b(a)=30(2[a]_{77}-77)+33(2[2a]_7-7)+35(2[8a]_{11}-11).
+\]
+The matrix $D=(b(ab'^{-1}))_{a,b'\in S}$ uses inverses modulo $77$.
+Its eigenvectors are $(\chi(a)^{-1})_{a\in S}$ for the odd
+characters, with eigenvalues $\sum_{a\in S} b(a)\chi(a)$.
+Indeed $b$ is odd, so the change of representatives modulo sign
+does not affect a summand, and orthogonality gives a basis.
+
+In each eigenvalue divided by $4620$, the first term of $b$
+contributes $\sum_{a=1}^{77}a\chi(a)/(2\cdot77)$ by pairing signs.
+For conductor $7$ this is the corresponding primitive sum divided
+by $14$ times $1-\chi^*(11)$, by deleting multiples of $11$.
+The second term adds back the missing part since $2$ is the inverse
+of $11$ modulo $7$, there are ten unit lifts per residue and
+$33\cdot10/4620=1/14$. It vanishes for characters nontrivial on
+the factor modulo $11$. For conductor $11$ the third term does
+the same, using $8$ as the inverse of $7$ modulo $11$ and
+$35\cdot6/4620=1/22$. Thus the product in \eqref{eq:class} is
+$\det(D)/4620^{30}$, the thirty minus signs cancelling.
+Rational elimination gives
+\[
+                   77\det(D)=320\cdot4620^{30}.
+\]
+To check this, order $S$ increasingly. In each successive
+column swap the first remaining row having a nonzero entry there
+into pivot position. From each lower row subtract the pivot row
+times the ratio of the two column entries. Multiply the thirty
+pivots with the row interchange signs.
+
+The product $320/77$ has $11$-adic order $-1$, so the $11$-parts of
+$h(E)$ and $h(E^+)$ agree. Extension of ideal classes is injective
+on the $11$-part by composing with norm. Thus $c$ fixes the
+$11$-primary subgroup of the class group of $E$.
+
+If $11\mid h(E^+)$, the Hilbert class field theorem gives an
+unramified cyclic extension of $E^+$ of degree $11$. After base
+change to $E$ it is still unramified of degree $11$, and $c$,
+extended trivially on the cyclic extension, centralizes its Galois
+group. By the Kummer pairing with values in the eleventh roots of
+unity the extension over $E$ is $E(a^{1/11})$ with the nontrivial
+class of $a$ in $E^\times/E^{\times 11}$ inverted by $c$.
+All valuations of $a$ are multiples of $11$, so $(a)=I^{11}$.
+The ideal class of $I$ is inverted by $c$, and is therefore trivial
+since it is also fixed. Hence $a$ can be taken to be a unit.
+
+For any such anti-invariant unit class, $a/c(a)$ represents its
+square, so it comes from roots of unity because squaring is
+invertible on a group of exponent $11$. This leaves only the
+extension $E(\zeta_{121})/E$, which is ramified at $11$ by the
+Eisenstein property of the shifted cyclotomic polynomials over
+$K_{11}$. This contradiction proves the lemma.
+\end{proof}
+
+\section{Division by an isogeny of degree eleven}
+
+Let $J$ be the Jacobian of $C_A$. The automorphism
+$\rho:(X,Y)\mapsto(\zeta X,Y)$ acts by pushforward on $J$ over
+$F$. Set $\lambda=1-\rho$. The sum of all eleven powers of $\rho$
+acts as zero, being pushforward and then pullback along the quotient
+to the $Y$-line. Thus $\mathbb Z[\zeta]$ acts on $J$ by
+$\zeta\mapsto\rho$. In particular
+\[
+          \prod_{j=1}^{10}(1-\rho^j)=[11],\qquad
+          \nu=\prod_{j=2}^{10}(1-\rho^j),\qquad
+          \lambda\nu=[11].
+\]
+Each factor is a unit times $\lambda$ since
+$(1-\zeta^j)/(1-\zeta)$ is integral of norm one.
+As $J$ has dimension five, $[11]$ has degree $11^{10}$, so
+$\deg\lambda=11$. Its kernel is generated by
+\[
+                         T=[(0,s)-\infty].
+\]
+Indeed $T$ is fixed by $\rho$ and is nonzero since a function with
+one simple pole would imply genus zero.
+
+\begin{lemma}\label{lem:eval}
+For $U=E$ or $W$, divisor evaluation of $R=(Y-s)/(Y+s)$ induces
+a homomorphism
+\[
+ \delta:J(U)\longrightarrow U^\times/U^{\times 11},\qquad
+ \ker\delta=\lambda J(U),\qquad \delta(T)=g_A:=\frac{A}{4B}.
+\]
+\end{lemma}
+\begin{proof}
+The divisor of $R$ is $11D_T$ with $D_T=(0,s)-(0,-s)$ representing
+$2T$ by the divisor of $X$. Represent each class by a rational
+divisor of degree zero avoiding these two points, using the rational
+base point and moving divisors. Evaluate by products, using residue
+field norms at closed points. Weil reciprocity gives independence
+modulo eleventh powers. Equivalently at a zero or pole use the
+leading coefficient in a local parameter. Indeed in the tame
+symbol formula for reciprocity the parameter changes, signs and
+factors coming from orders of $R$ all give eleventh powers.
+At $(0,s)$ the expression $R=A X^{11}/(Y+s)^2$ gives leading
+coefficient $g_A$ and $R(\infty)=1$.
+
+The map kills $\lambda J(U)$ since $\rho$ leaves $R$ invariant.
+For the reverse inclusion let $D$ be a representing divisor as above
+and take a divisor $H$ over an algebraic closure with
+$11H-D=\operatorname{div}f$, moving $H$ off $D_T$.
+Then $R(H)/f(D_T)$ is an eleventh root of $R(D)$ by reciprocity.
+For a Galois element $\sigma$ its ratio under $\sigma$ is
+\[
+                     R(\sigma H-H)/(\sigma f/f)(D_T).
+\]
+By the divisor formula for the Weil pairing this is the pairing of
+$2T$ with $\sigma[H]-[H]$ up to inversion. The annihilator of $2T$
+in $J[11]$ is $\lambda J[11]$. Indeed this image is contained in
+the annihilator since $\rho$ preserves the pairing and fixes $T$,
+and both have order $11^9$ by nondegeneracy and the kernel size.
+Also $\lambda J[11]=\ker\nu$ by inclusion and degrees.
+If $R(D)$ is an eleventh power in $U$, the ratios are one since
+$U$ contains $\zeta$. Thus $\nu[H]$ is defined over $U$ and maps
+under $\lambda$ to $[D]$.
+\end{proof}
+
+Call a class in $W^\times/W^{\times 11}$ unramified if adjoining
+an eleventh root gives an unramified extension, allowing the trivial
+extension. Write $N_G a=\prod_{\sigma\in G}\sigma a$ for the product
+on global or local classes.
+
+\begin{lemma}\label{lem:global}
+For $H\in J(F)$ the class $a=\delta(H)$ over $E$ satisfies
+$N_G a=1$. If its image in $W$ is unramified, then $a=1$ and
+$H\in\lambda J(F)$.
+\end{lemma}
+\begin{proof}
+We have $\tau a=a^{-1}$ since $\tau$ negates $s$ and fixes $H$.
+Outside $7$ the element
+\[
+ g_A=\begin{cases}-1/(2+\theta)&d=1,\\49/B&d=7\end{cases}
+\]
+is a unit by the norms of $2+\theta$ and $2-\theta$, which are
+$1$ and $7$. At a finite point away from the divisor of $R$ put
+$w=(Y-s)/(2s)$. Then
+\[
+                  w(w+1)=g_A X^{11},\qquad R=w/(w+1).
+\]
+If $w$ has negative valuation, $R$ is a unit. Otherwise at least
+one of $w,w+1$ is a unit, so the valuation of $R$ is a multiple
+of $11$ away from $7$. This includes primes over $2$ and persists
+under norms. At $7$ there is only one prime of $E$, since $7$
+is totally ramified in $M$ and has order ten modulo $11$. Its
+valuation on $a$ vanishes modulo $11$ by inversion under $\tau$.
+By \cref{lem:class} the eleventh root of the principal ideal of
+a representative is principal. Thus $a$ has a unit representative.
+
+Its norm to $M$ is a unit class inverted by complex conjugation.
+As in the proof of \cref{lem:class}, it comes from roots of unity,
+and $M$ has no root of unity of order $11$. Hence $N_G a=1$,
+also after localization.
+
+If the class is unramified at the chosen prime over $11$, the same
+holds at the other prime by $\tau$. Elsewhere an eleventh root of
+a unit lies in an unramified extension by separability of the
+reduction. Since $E$ is totally imaginary, the Hilbert class field
+theorem and \cref{lem:class} give $a=1$. By \cref{lem:eval} we can
+divide $H$ by $\lambda$ over $E$. Summing a preimage with its
+$\tau$-conjugate gives a preimage of $2H$ over $F$. Now
+$11H=\lambda\nu H$ gives the assertion since $2$ and $11$ are coprime.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+In $W^\times/W^{\times 11}$ one has $N_G\delta(T)\ne1$.
+The class of $1+\pi^{11}c$ for $c\in\mathcal O_W$
+is unramified, has trivial $G$-product and is nontrivial exactly
+when $\operatorname{Tr}(\bar c)\ne0$, where the bar denotes reduction.
+\end{lemma}
+\begin{proof}
+The following coefficient triples in the basis $1,\theta,\theta^2$
+are obtained by reducing powers with $\theta^3=1+2\theta-\theta^2$:
+\[
+ g_A^{1330}\bmod121=
+ \begin{cases}(34,88,22)&d=1,\\(1,99,99)&d=7.\end{cases}
+\]
+For instance use $g_A=-1/(2+\theta)$ or $-343/(2\theta+3)^2$,
+inverting each denominator by powering to $14629$ modulo $121$.
+Neither triple represents one, so $g_A$ is not an eleventh power
+in $K_{11}$ by the unit exponent calculation in \cref{lem:filter}.
+This persists in $W$ by taking norms, since the degree is ten.
+Thus $N_G\delta(T)=g_A^{10}\ne1$ modulo eleventh powers.
+
+For the second assertion substitute $1+\pi u$ for an eleventh root
+of $1+\pi^{11}c$. Subtracting and dividing by $\pi^{11}$ gives
+$u^{11}-u-\bar c$ modulo $\pi$ by \eqref{eq:pi}. Every root of the
+reduction lifts by Hensel's lemma over an unramified extension, and
+an eleventh root in $W$ must reduce to one. The image of
+$u\mapsto u^{11}-u$ on $k$ is the trace-zero subspace by counting.
+Finally the automorphism taking $\zeta$ to $\zeta^j$ multiplies the
+coefficient $\bar c$ by $j^{11}=j$, and the sum of $j$ from one to
+ten vanishes in $k$. Thus the product has trivial class.
+\end{proof}
+
+\begin{lemma}\label{lem:obstruction}
+Let $Q\in J(F)$ and $m\ge1$. If $Q=\lambda^m L$ in $J(W)$
+and $\delta(L)$ has a representative $1+\pi^{11}c$ with
+$c\in\mathcal O_W$, then $\operatorname{Tr}(\bar c)=0$.
+\end{lemma}
+\begin{proof}
+Set $H_0=Q$. Suppose $H_i\in J(F)$ equals $\lambda^{m-i}L$
+locally with $i<m$. Its local class is trivial by \cref{lem:eval}.
+By \cref{lem:global} there is a preimage $H_{i+1}$ over $F$.
+Locally $H_{i+1}$ differs from $\lambda^{m-i-1}L$ by a multiple
+of $T$. The $G$-products of both evaluations are trivial, for the
+first by globality and for the second by local divisibility or,
+at the last step, by \cref{lem:local}. As $N_G\delta(T)$ has order
+$11$, the difference is zero. This constructs $H_m$ equal to $L$
+locally. Its local class is unramified by \cref{lem:local}, hence
+trivial by \cref{lem:global}. This gives the trace condition.
+\end{proof}
+
+\section{Exact local division}
+
+Return to the two families \eqref{eq:first} and \eqref{eq:second}.
+Write $Q=[P-P_0]$, $m=10n-1$ and
+\[
+                Q(Z)=[(X(Z),Y(Z))-P_0].
+\]
+Then $Q(0)=0$ and $Q(Z_0)=Q$. We construct a local preimage
+under $\lambda^m$ by solving for five points in affine disks.
+We will use the identity in the parameter $Z$ to obtain equality
+of divisor classes before specializing at $Z_0$.
+
+Write $\mathcal R=\mathcal O_W\langle Z\rangle$ for the ring of
+series with integral coefficients tending to zero. This ring is
+complete for the supremum norm on the coefficients. Its localization
+$\mathcal R[1/11]$ embeds in $W[[Z]]$, and series in it can be
+evaluated at integral values of $Z$. The families give morphisms
+over $\mathcal R[1/11]$. Indeed the square roots converge there
+by scaling, since the series for $\sqrt{1+u}$ has $11$-integral
+coefficients. At infinity use the coordinates
+\[
+              1/X=t^2,\qquad
+              Y/X^6=14t\sqrt{1+B t^{22}/196}.
+\]
+
+A basis of regular differentials is
+$\omega_j=X^{j-1}dX/Y$, $1\le j\le5$.
+We identify them with the invariant forms on $J$ by Abel--Jacobi
+pullback. By additivity and the action of $\rho$,
+$\lambda^*\omega_j=(1-\zeta^j)\omega_j$.
+Let $I_j(Z)$ be the primitive of $Q(Z)^*\omega_j$ with zero
+constant term. All primitives here are computed as formal series
+in characteristic zero.
+
+\begin{lemma}\label{lem:input}
+We have $I_j/11^n\in\mathcal R$. The residues
+$q_j=I_j(Z_0)/11^n\bmod\pi$ satisfy
+\[
+ q_j=\begin{cases}
+ Z_0/Y_0&d=1,\\
+ 0&d=7,\ j<5,\\
+ -2Z_0/14&d=7,\ j=5
+ \end{cases}
+ \quad\text{in }k.
+\]
+Moreover
+\begin{equation}\label{eq:target}
+ V_j(Z)=\frac{I_j(Z)}{\pi(1-\zeta^j)^m}\in\mathcal R,\qquad
+ V_j(Z_0)\equiv(-1)^n j q_j\pmod\pi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Before scaling, the differentials have integral coefficients in
+$X-1$ or $t$. In the latter case they are
+$-2t^{10-2j}(1+B t^{22}/196)^{-1/2}\,dt/14$.
+After integration, scaling by $11^n$ and division by $11^n$,
+the coefficient of degree $r\ge2$ has $11$-adic valuation at least
+$n(r-1)-v_{11}(r)>0$, tending to infinity. Thus only the linear
+terms contribute to the residues. Now $m=10n-1$,
+$(1-\zeta^j)/\pi\equiv j\bmod\pi$ and $j^{10}=1$ in $k$.
+Together with \eqref{eq:pi} this gives \eqref{eq:target}.
+\end{proof}
+
+Put $a=A/B$ and $y'=Y/s$, so $(y')^2=1+aX^{11}$.
+Choose five auxiliary points $P_i=(x_i,s y_i)$ over $K_{11}$ with
+$x_i,y_i$ units and the $x_i$ distinct modulo $11$. For existence,
+choose five distinct nonzero squares other than one in $k$ for the
+residues of $y_i^2$. Frobenius gives distinct nonzero residues of
+$x_i$. Lift the $x_i$ arbitrarily and the square roots by Hensel's
+lemma. For an integral variable $b_i$ let $P_i(b_i)$ be the point
+with $X=x_i+\pi b_i$ and the square root specializing to $s y_i$.
+Define
+\[
+              L(\mathbf b)=\sum_{i=1}^5[P_i(b_i)-P_i].
+\]
+For each $j$ let $G_j(\mathbf b)$ be the sum of the primitives of
+$\omega_j$ along the five point families, with zero constant terms,
+divided by $\pi$.
+
+\begin{lemma}\label{lem:inverse}
+The $G_j$ are integral restricted series and satisfy
+\begin{equation}\label{eq:linear}
+              G_j(\mathbf b)\equiv
+              \sum_{i=1}^5\frac{x_i^{j-1}b_i}{s y_i}\pmod\pi.
+\end{equation}
+There are $b_i(Z)\in\mathcal R$ vanishing at zero such that
+$G_j(\mathbf b(Z))=V_j(Z)$ for all $j$. They satisfy
+\begin{equation}\label{eq:division}
+                 \lambda^m L(\mathbf b(Z_0))=Q
+                 \qquad\text{in }J(W).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the unscaled variable $u=X-x_i$ the integrand has coefficients in
+$\mathcal O_{K_{11}}$. On reducing modulo $11$, the reciprocal of
+$Y$ is a series in $u^{11}$, since
+$(x_i+u)^{11}=x_i^{11}+u^{11}$ there and the square root has unit
+constant term. Multiplication by $(x_i+u)^{j-1}$ introduces only
+degrees zero through four in that factor. In particular the
+coefficient of $u^{10}$ vanishes modulo $11$.
+
+After integration, substitution $u=\pi b_i$ and division by $\pi$,
+the coefficient of degree $r$ has $\pi$-adic valuation at least
+$r-1-10v_{11}(r)$. This tends to infinity and is positive for
+$r\ge2$ except at $11$, where the vanishing just shown gives
+positivity as well. The linear coefficient gives \eqref{eq:linear}.
+
+Write $G=M_0\mathbf b+\pi H(\mathbf b)$ in vector notation,
+where $M_0$ is the matrix on the right of \eqref{eq:linear} and
+$H$ is integral restricted with zero constant term. The matrix is
+invertible over $\mathcal O_W$ by the Vandermonde determinant.
+Iteration of
+\[
+          \mathbf b\longmapsto M_0^{-1}(V-\pi H(\mathbf b))
+\]
+from zero is a contraction on the five copies of $\mathcal R$ with
+the maximum norm, since integral restricted series are
+$1$-Lipschitz there. It preserves vanishing at zero, giving the
+required solution.
+
+The two morphisms $\lambda^m L(\mathbf b(Z))$ and $Q(Z)$ over
+$\mathcal R[1/11]$ send zero to zero. Over $W[[Z]]$ the formal pullbacks
+of every $\omega_j$ are equal as series times $dZ$, by differentiating
+$\pi(1-\zeta^j)^m G_j(\mathbf b(Z))=I_j(Z)$.
+The difference morphism thus has zero formal pullbacks of all invariant
+forms. In formal coordinates at the identity these forms give a
+cotangent basis, so each coordinate series has zero derivative
+and is constant in characteristic zero. Thus the morphisms agree
+over $W[[Z]]$. Their equalizer is closed by separatedness of $J$.
+Its defining ideal maps to zero under the injection
+$\mathcal R[1/11]\hookrightarrow W[[Z]]$, so the morphisms already
+agree over $\mathcal R[1/11]$. Evaluation at $Z_0$ proves
+\eqref{eq:division}.
+\end{proof}
+
+\section{The final local class}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $b_i=b_i(Z_0)$ and $L=L(\mathbf b(Z_0))$ as in
+\cref{lem:inverse}. The change in $(y')^2$ from $P_i$ to $P_i(b_i)$
+is
+\[
+     a\big((x_i+\pi b_i)^{11}-x_i^{11}\big)
+       \equiv a\pi^{11}(b_i^{11}-x_i^{10}b_i)\pmod{\pi^{12}}
+\]
+by \eqref{eq:pi}. Since $y_i$ and $y_i^2-1$ are units,
+$R=(y'-1)/(y'+1)$ has logarithmic derivative
+$1/(y'((y')^2-1))$ with respect to $(y')^2$ at these points.
+Thus the product of the five evaluation ratios represents
+$\delta(L)$ by $1+\pi^{11}c$ with
+\begin{equation}\label{eq:coeff}
+            \bar c=\sum_{i=1}^5
+               \frac{(b_i/x_i)^{11}-b_i/x_i}{y_i}
+            \quad\text{in }k .
+\end{equation}
+
+In the next calculation all entries are reduced to $k$.
+Write $h=a^{1/11}$, using inverse Frobenius. As
+$y_i^{10/11}=(1+h x_i)^5$, moving Frobenius across the trace
+in \eqref{eq:coeff} gives
+\begin{align}
+ \operatorname{Tr}(\bar c)
+ &=\operatorname{Tr}\left(\sum_i \frac{b_i}{x_i y_i}
+                       \big((1+h x_i)^5-1\big)\right) \notag\\
+ &=\operatorname{Tr}\left((-1)^n s
+             \sum_{j=1}^5\binom5j h^j j q_j\right).
+ \label{eq:trace}
+\end{align}
+Indeed $\operatorname{Tr}(u^{11}v)=\operatorname{Tr}(u v^{1/11})$,
+and the last equality follows from \eqref{eq:linear} and
+\eqref{eq:target}.
+
+For $d=1$, all $q_j$ equal $b/A$ with
+$b=A Z_0/Y_0\in\mathbb F_{11}^\times$ by \cref{lem:input}
+and \eqref{eq:first}. Since
+$\sum_j\binom5j j h^j=5h(1+h)^4$, the trace in
+\eqref{eq:trace} is $(-1)^n5b$ times the trace of
+$s h(1+h)^4/A$. Its eleventh power inside the trace is
+\[
+        \frac{s^{11}(A/B)(1+A/B)^4}{A^{11}}=s A^{-10}
+\]
+by $A+B=1$ and $B=s^2$. The trace is unchanged under Frobenius.
+Using $s=2(2\theta+3)/7$ in $k$ and $A^{-1}=(2-\theta)/4$ gives
+\[
+ s A^{-10}=3+5\theta+3\theta^2,\qquad
+ \operatorname{Tr}(s A^{-10})=9-5+15=8\quad\text{in }\mathbb F_{11},
+\]
+since $\theta$ and $\theta^2$ have traces $-1$ and $5$.
+
+For $d=7$, only $q_5$ contributes and it lies in
+$\mathbb F_{11}^\times$ by \cref{lem:input} and \eqref{eq:second}.
+Here $(s h^5)^{11}=s A^5$ and $A=196$ is a prime-field unit.
+We have $\operatorname{Tr}(s)=2$ in $\mathbb F_{11}$.
+Thus \eqref{eq:trace} is nonzero in both cases. This contradicts
+\cref{lem:obstruction} applied to \eqref{eq:division}, since
+$Q\in J(K)\subset J(F)$. The theorem follows.
+\end{proof}
+
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can the same method exclude primitive solutions for signature
+$(7,7,13)$? The congruences, splitting at $13$ and class group
+input would all change.
+\item For which odd primes $p$ can one control the $p$-primary
+subgroup of the class group of $\mathbb Q(\zeta_{7p})$ sufficiently
+for the unramified argument of \cref{lem:global}?
+\item Can one determine all $K$-points of the two curves in
+\eqref{eq:point}? The proof uses rationality of $Y$ and the
+specific residue conditions of \cref{lem:filter}.
+\item Can the ranks in \cite[\S5.1]{DS} for $C_{11,3}$ and
+$D_{11,0}$ be verified unconditionally? The local divisions used
+here give no upper bounds for those ranks.
+\item When the trace in \eqref{eq:trace} vanishes for other
+coefficients, can a further division yield a nontrivial unramified
+class? The present calculation detects only the first coefficient
+in \eqref{eq:coeff}.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy\raggedright The command \texttt{python3 verify.py} checks the projective
+residues, the character determinant, the two torsion classes and the
+finite-field traces using exact arithmetic. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak an-unconditional-proof-for-signature-7-7-11}.\par}
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the question of removing the hypothesis
+in \cite[Theorem~3]{DS} for signature $(7,7,11)$ was taken, and directed the work of the agents. Results known before this work are
+those of Dahmen and Siksek~\cite{DS} and of Billerey, Chen, Dieulefait and Freitas~\cite[Theorem~1.4(1)]{BCDF24}, which covers the solutions with $xy$ odd or $7\mid z$, as cited; the unconditional isogeny argument for this signature and its proof are new. Over a hundred AI
+agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper an OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) developed the division argument with five affine disks,
+derived the norm test for torsion, wrote the verification code and prepared the paper. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, computed the cyclotomic class group test,
+constructed local preimages by symmetric divisors at infinity
+and checked the obstruction and the manuscript,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[BDF]{BDF} A.~J.~Best, S.~R.~Dahmen and N.~Freitas,
+\emph{On the generalized Fermat equation $x^{13}+y^{13}=z^n$}, arXiv:2510.12092 (2025).
+\bibitem[BCDF19]{BCDF19} N.~Billerey, I.~Chen, L.~Dieulefait and N.~Freitas,
+\emph{A multi-Frey approach to Fermat equations of signature $(r,r,p)$},
+Trans. Amer. Math. Soc. 371 (2019), 8651--8677. \url{https://doi.org/10.1090/tran/7477}.
+\bibitem[BCDF22]{BCDF22} N.~Billerey, I.~Chen, L.~Dieulefait and N.~Freitas,
+\emph{On Darmon's program for the generalized Fermat equation, I},
+J. Reine Angew. Math. (2025). \url{https://doi.org/10.1515/crelle-2025-0014}.
+\href{https://arxiv.org/abs/2205.15861}{arXiv:2205.15861}.
+\bibitem[Az]{Az} M.~Azon, \emph{Effective Darmon's program for the generalised Fermat equation},
+\href{https://arxiv.org/abs/2504.01967}{arXiv:2504.01967} (2025).
+\bibitem[CK]{CK} I.~Chen and A.~Koutsianas, \emph{Darmon's program: a survey},
+Contemp. Math. 849 (2026), 265--302. \url{https://doi.org/10.1090/conm/849/16920}; arXiv:2507.15149.
+\bibitem[BCDF24]{BCDF24} N.~Billerey, I.~Chen, L.~Dieulefait and N.~Freitas,
+\emph{On Darmon's program for the generalized Fermat equation, II},
+Math. Comp. 94 (2025), 1977--2003. \url{https://doi.org/10.1090/mcom/4012}.
+\bibitem[Fr]{Fr} N.~Freitas, \emph{Recipes to Fermat-type equations of the form $x^r+y^r=Cz^p$},
+Math. Z. 279 (2015), 605--639. \url{https://doi.org/10.1007/s00209-014-1384-5}.
+\bibitem[DS]{DS} S.~R. Dahmen and S.~Siksek,
+\emph{Perfect powers expressible as sums of two fifth or seventh powers},
+Acta Arith. 164 (2014), 65--100.
+\href{https://doi.org/10.4064/aa164-1-5}{doi:10.4064/aa164-1-5}.
+\href{https://arxiv.org/abs/1309.4030}{arXiv:1309.4030}.
+Numbering follows the arXiv text.
+\bibitem[M]{M} P.~Mih\u{a}ilescu,
+\emph{The Strong Fermat-Catalan Equation}, 2025.
+\href{https://arxiv.org/abs/2509.18275}{arXiv:2509.18275}.
+\bibitem[RG]{RG} A.~Ratcliffe and B.~Grechuk,
+\emph{Generalized Fermat equation: a survey of solved cases}, Expo. Math. 43 (2025), 125688.
+\url{https://doi.org/10.1016/j.exmath.2025.125688}.
+\href{https://arxiv.org/abs/2412.11933}{arXiv:2412.11933}.
+\bibitem[Sh11]{Sh11} Y.~Shmalo, \emph{An unconditional descent for signature $(5,5,11)$}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25154382}.
+\bibitem[Sh13]{Sh13} Y.~Shmalo, \emph{The generalized Fermat equation of signature $(5,5,13)$}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25154127}.
+\bibitem[Zh1]{Zh1} Z.-P.~Zhou, \emph{Inter-universal Teichm\"uller theory and explicit Diophantine results over the rational numbers.~I},
+arXiv:2503.14510 (2025).
+\bibitem[Zh2]{Zh2} Z.-P.~Zhou, \emph{Inter-universal Teichm\"uller theory and explicit Diophantine results over the rational numbers.~II},
+arXiv:2510.05448 (2025).
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
