@@ -8,4 +8,4 @@ We prove that x^7+y^7=z^11 has no primitive solution in nonzero integers. On two
 
 Paper: [an-unconditional-proof-for-signature-7-7-11.pdf](an-unconditional-proof-for-signature-7-7-11.pdf)
 
-DOI: [10.5281/zenodo.25167679](https://doi.org/10.5281/zenodo.25167679)
+DOI: [10.5281/zenodo.25222056](https://doi.org/10.5281/zenodo.25222056)

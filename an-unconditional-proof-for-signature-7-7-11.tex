@@ -68,14 +68,18 @@ $xy$ odd or $7\mid x+y$. Since $7\mid x+y$ if and only if $7\mid z$,
 their theorem leaves only the case $xy$ even and $7\nmid z$ for
 $n=11$. Under the Cartan case of Darmon's big image conjecture,
 they also exclude nontrivial primitive solutions of $x^7+y^7=z^p$
-for all sufficiently large primes $p$ (see \cite[\S11.2]{CK}).
+for all sufficiently large primes $p$ (see \cite[\S11.2]{CK}). Assuming the Weak Frey--Mazur and Eichler--Shimura conjectures, Kara, Mocanu and \"Ozman~\cite{KMO} show that, for each fixed prime $r\ge5$, infinitely many equations $x^r+y^r=Dz^p$ have no nontrivial primitive integer solution once $p$ is large enough; for $r\equiv3\pmod4$, which includes $r=7$, the Weak Frey--Mazur conjecture alone suffices.
 
 Zhou~\cite[Proposition~8.1(iii)]{Zh2} claims the exclusion of every
 signature $(d,d,p)$ with $d\in\{5,7\}$ and $p\ge5$ prime, using
 explicit log-volume estimates in inter-universal Teichm\"uller
 theory~\cite{Zh1,Zh2}. Mih\u{a}ilescu's unrefereed preprint
 \cite[Theorem~1]{M} also claims a result covering \eqref{eq:main}.
-Our proof is independent of both claims.
+Bartolom\'e and Mih\u{a}ilescu~\cite[Theorem~1]{BM} state, in the third version of their preprint, that the equation
+$(x^p+y^p)/(x+y)=p^ez^q$ with $e\in\{0,1\}$ has no solutions in coprime
+integers for prime exponents $5\le p\le q$; by the factorization
+\cite[(4)]{BM} this would include \eqref{eq:main}. The fourth version of the preprint states the theorem only for $q=p$.
+Our proof is independent of these claims.
 
 Dahmen and Siksek~\cite[Theorems~1--3]{DS} settle $(5,5,7)$,
 $(5,5,19)$ and $(7,7,5)$ unconditionally and treat $(5,5,11)$
@@ -753,7 +757,7 @@ These entities are included in the funding declaration above.
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which the question of removing the hypothesis
 in \cite[Theorem~3]{DS} for signature $(7,7,11)$ was taken, and directed the work of the agents. Results known before this work are
-those of Dahmen and Siksek~\cite{DS} and of Billerey, Chen, Dieulefait and Freitas~\cite[Theorem~1.4(1)]{BCDF24}, which covers the solutions with $xy$ odd or $7\mid z$, as cited; the unconditional isogeny argument for this signature and its proof are new. Over a hundred AI
+those of Dahmen and Siksek~\cite{DS} and of Billerey, Chen, Dieulefait and Freitas~\cite[Theorem~1.4(1)]{BCDF24}, which covers the solutions with $xy$ odd or $7\mid z$, as cited. The conditional result of Kara, Mocanu and \"Ozman~\cite{KMO} and the unrefereed claim of Bartolom\'e and Mih\u{a}ilescu~\cite{BM} are discussed in the introduction. The unconditional isogeny argument for this signature and its proof are new. Over a hundred AI
 agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
 Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
 the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
@@ -791,6 +795,10 @@ Acta Arith. 164 (2014), 65--100.
 \href{https://doi.org/10.4064/aa164-1-5}{doi:10.4064/aa164-1-5}.
 \href{https://arxiv.org/abs/1309.4030}{arXiv:1309.4030}.
 Numbering follows the arXiv text.
+\bibitem[BM]{BM} B.~Bartolom\'e and P.~Mih\u{a}ilescu,
+\emph{Semilocal approximation for the Fermat-Catalan and further popular Diophantine norm equations}, 2022.
+\href{https://arxiv.org/abs/2108.08572v3}{arXiv:2108.08572v3}.
+\bibitem[KMO]{KMO} Y.~Kara, D.~Mocanu and E.~\"Ozman, \emph{Non-trivial integer solutions of $x^r+y^r=Dz^p$}, Indag. Math. \textbf{37} (2026), 1510--1523. \url{https://doi.org/10.1016/j.indag.2025.11.001}, arXiv:2404.07319.
 \bibitem[M]{M} P.~Mih\u{a}ilescu,
 \emph{The Strong Fermat-Catalan Equation}, 2025.
 \href{https://arxiv.org/abs/2509.18275}{arXiv:2509.18275}.
